@@ -384,7 +384,7 @@ public class TicketService
             return (null, TicketError.TicketNotFound);
         }
 
-        if (!CanChangeStatus((int)ticket.Status, (int)dto.Status))
+        if (!CanChangeStatus(ticket.Status, dto.Status))
         {
             return (null, TicketError.InvalidStatusTransition);
         }
@@ -421,15 +421,15 @@ public class TicketService
         return (TicketMapping.ToResponseDto(ticket), null);
     }
 
-    private static bool CanChangeStatus(int currentStatus, int nextStatus)
+    private static bool CanChangeStatus(TicketStatus currentStatus, TicketStatus nextStatus)
     {
-        var isDeveloperStatus = nextStatus == (int)TicketStatus.InProgress || nextStatus == (int)TicketStatus.Fixed;
-        var isTesterStatus = nextStatus == (int)TicketStatus.OnReview || nextStatus == (int)TicketStatus.NeedsRework ||
-            nextStatus == (int)TicketStatus.Closed;
+        var isDeveloperStatus = nextStatus == TicketStatus.InProgress || nextStatus == TicketStatus.Fixed;
+        var isTesterStatus = nextStatus == TicketStatus.OnReview || nextStatus == TicketStatus.NeedsRework ||
+            nextStatus == TicketStatus.Closed;
 
         if (isDeveloperStatus)
         {
-            switch ((TicketStatus)currentStatus)
+            switch (currentStatus)
             {
                 case TicketStatus.New:
                 case TicketStatus.InProgress:
@@ -442,7 +442,7 @@ public class TicketService
         }
         else if (isTesterStatus)
         {
-            switch ((TicketStatus)currentStatus)
+            switch (currentStatus)
             {
                 case TicketStatus.Fixed:
                 case TicketStatus.OnReview:
