@@ -38,31 +38,38 @@ public class FixPlanService
         Guid projectId, string userId, ChangeFixPlanDto dto)
     {
         var error = await CheckProjectAccessAsync(projectId, userId, false, true);
-        var hasError = error != null;
 
-        if (hasError)
+        if (error != null)
         {
             return (null, error);
         }
 
-        var ticketIds = dto.Items.Select(item => item.TicketId).ToList();
+        error = await ValidateTicketSelectionAsync(projectId, dto);
 
-        var isAnyDuplicates = ticketIds.Distinct().Count() != ticketIds.Count;
-
-        if (isAnyDuplicates)
+        if (error != null)
         {
-            return (null, FixPlanError.InvalidTicketSelection);
+            return (null, error);
+        }
+
+        await UpdateFixPlanItemsAsync(projectId, dto);
+        return (await BuildResponseAsync(projectId), null);
+    }
+
+    private async Task<FixPlanError?> ValidateTicketSelectionAsync(Guid projectId, ChangeFixPlanDto dto)
+    {
+        var ticketIds = dto.Items.Select(item => item.TicketId).ToList();
+        if (ticketIds.Distinct().Count() != ticketIds.Count)
+        {
+            return FixPlanError.InvalidTicketSelection;
         }
 
         var matchingTicketCount = await _dbContext.Tickets.CountAsync(ticket =>
             ticket.ProjectId == projectId && ticketIds.Contains(ticket.Id));
-        var hasTicketsOutsideProject = matchingTicketCount != ticketIds.Count;
+        return matchingTicketCount == ticketIds.Count ? null : FixPlanError.InvalidTicketSelection;
+    }
 
-        if (hasTicketsOutsideProject)
-        {
-            return (null, FixPlanError.InvalidTicketSelection);
-        }
-
+    private async Task UpdateFixPlanItemsAsync(Guid projectId, ChangeFixPlanDto dto)
+    {
         var fixPlan = await _dbContext.FixPlans
             .Include(p => p.Items)
             .Where(plan => plan.ProjectId == projectId)
@@ -90,37 +97,35 @@ public class FixPlanService
                 Reason = selectedItem.Reason
             };
 
-            FixPlanItemChange change;
-            var item = currentItemsByTicketId.GetValueOrDefault(selection.TicketId);
-            var isNewItem = item == null;
-
-            if (isNewItem)
-            {
-                var newItem = new FixPlanItem
-                {
-                    FixPlanId = projectId,
-                    TicketId = selection.TicketId
-                };
-                change = new AddFixPlanItem(newItem, selection.Reason);
-            }
-            else
-            {
-                change = new EditFixPlanItem(item!, selection.Reason);
-            }
-
-            change.Apply(_dbContext);
+            ApplySelectedItem(projectId, currentItemsByTicketId, selection);
         }
 
         await _dbContext.SaveChangesAsync();
+    }
 
-        var storedPlan = await _dbContext.FixPlans
-            .AsNoTracking()
-            .Include(plan => plan.Items)
-            .ThenInclude(item => item.Ticket)
-            .ThenInclude(ticket => ticket.Assignee)
-            .FirstOrDefaultAsync(plan => plan.ProjectId == projectId);
+    private void ApplySelectedItem(
+        Guid projectId,
+        Dictionary<Guid, FixPlanItem> currentItemsByTicketId,
+        FixPlanSelectionData selection)
+    {
+        var item = currentItemsByTicketId.GetValueOrDefault(selection.TicketId);
+        FixPlanItemChange change;
 
-        return (FormatResponse(projectId, storedPlan), null);
+        if (item == null)
+        {
+            var newItem = new FixPlanItem
+            {
+                FixPlanId = projectId,
+                TicketId = selection.TicketId
+            };
+            change = new AddFixPlanItem(newItem, selection.Reason);
+        }
+        else
+        {
+            change = new EditFixPlanItem(item, selection.Reason);
+        }
+
+        change.Apply(_dbContext);
     }
 
     private async Task<FixPlanResponseDto> BuildResponseAsync(Guid projectId)
