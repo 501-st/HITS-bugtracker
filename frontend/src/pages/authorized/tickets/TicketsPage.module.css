@@ -1,0 +1,117 @@
+.page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.filterPanel {
+  display: grid;
+  gap: 20px;
+  padding: 16px 23px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.filterHeader,
+.filterTitle,
+.summary,
+.metrics,
+.metric {
+  display: flex;
+  align-items: center;
+}
+.filterHeader {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.filterTitle {
+  composes: h3 from global;
+  gap: 10px;
+  margin: 0;
+}
+.filterIcon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.search {
+  max-width: 455px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.filters[data-mine='true'] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.reset {
+  justify-self: start;
+}
+.summary,
+.metrics {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.summary {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+.summaryLabel {
+  composes: caption from global;
+  color: var(--muted);
+}
+.metrics {
+  margin: 0;
+}
+.metric {
+  gap: 6px;
+}
+.metric > dt {
+  display: flex;
+}
+.metricValue {
+  composes: caption from global;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.description {
+  color: var(--link);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.description:hover {
+  text-decoration: underline;
+}
+.software {
+  composes: caption from global;
+  margin-top: 3px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.date {
+  white-space: nowrap;
+}
+.page :global(.MuiTable-root) {
+  min-width: 860px;
+}
+
+@media (max-width: 1130px) {
+  .filters,
+  .filters[data-mine='true'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .filters,
+  .filters[data-mine='true'] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  }
+}

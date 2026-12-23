@@ -1,0 +1,25 @@
+.page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.date {
+  white-space: nowrap;
+}

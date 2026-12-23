@@ -1,0 +1,40 @@
+.button:global(.MuiButton-root) {
+  min-height: 42px;
+  padding-inline: 16px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+
+.field:global(.MuiFormControl-root) {
+  min-width: 0;
+}
+.field :global(.MuiInputBase-root) {
+  min-height: 44px;
+  background: var(--field);
+}
+.characterCount {
+  display: block;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 16px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}

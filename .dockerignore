@@ -1,0 +1,17 @@
+.git
+**/.git
+.idea
+.vscode
+design
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.yarn/install-state.gz
+**/.env
+**/.env.*
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/*.local
+**/*.pem
+**/*.pfx

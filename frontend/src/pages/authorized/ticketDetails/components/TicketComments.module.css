@@ -1,0 +1,13 @@
+.comment {
+  min-width: 205px;
+  max-width: 560px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.date {
+  white-space: nowrap;
+}
+.updated {
+  composes: caption from global;
+  color: var(--muted);
+}

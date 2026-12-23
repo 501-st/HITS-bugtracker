@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: bugtracker
+      POSTGRES_USER: bugtracker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bugtracker-local}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - bugtracker-postgres:/var/lib/postgresql/data
+
+volumes:
+  bugtracker-postgres: {}

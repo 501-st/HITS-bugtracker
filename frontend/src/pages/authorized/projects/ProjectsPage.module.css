@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--link);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.projectLink:hover {
+  text-decoration: underline;
+}
+.projectIcon {
+  flex: 0 0 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: #44484f;
+  border-radius: 6px;
+}
+.date {
+  white-space: nowrap;
+}

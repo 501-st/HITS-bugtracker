@@ -1,0 +1,35 @@
+.page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 528px) minmax(0, 254px);
+  gap: 16px;
+  padding: 20px 23px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.name {
+  font-weight: 800;
+}
+.self {
+  composes: caption from global;
+  color: var(--accent);
+  font-weight: 700;
+}
+.login {
+  composes: caption from global;
+  color: var(--muted);
+}
+.date {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

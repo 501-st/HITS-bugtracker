@@ -1,0 +1,115 @@
+.page,
+.aside {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.aside {
+  align-content: start;
+}
+.back,
+.link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: 7px;
+  color: var(--link);
+  font-weight: 700;
+}
+.back {
+  composes: body from global;
+}
+.back:hover,
+.link:hover {
+  text-decoration: underline;
+}
+.toolbar,
+.actions,
+.badges,
+.fix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.toolbar {
+  min-height: 64px;
+  justify-content: space-between;
+  padding: 10px 23px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.priority,
+.version {
+  composes: caption from global;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  color: var(--link);
+  font-weight: 700;
+}
+.priority {
+  background: transparent;
+  color: var(--muted);
+}
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(240px, 3fr);
+  align-items: start;
+  gap: 16px;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.section {
+  padding: 18px 23px;
+}
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+.subtitle {
+  composes: h3 from global;
+  margin-bottom: 10px;
+}
+.text {
+  composes: body from global;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.infoItem {
+  composes: body from global;
+  display: grid;
+  grid-template-columns: minmax(95px, 45%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.label {
+  composes: caption from global;
+  color: var(--muted);
+  font-weight: 500;
+}
+.fix {
+  composes: body from global;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 23px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,46 @@
+.page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.header {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 23px;
+  border-bottom: 1px solid var(--line);
+}
+.icon {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: #204cc0;
+}
+.name {
+  composes: h2 from global;
+  overflow-wrap: anywhere;
+}
+.row {
+  composes: body from global;
+  display: grid;
+  grid-template-columns: minmax(110px, 22%) minmax(0, 1fr);
+  gap: 10px;
+  padding: 18px 23px;
+  overflow-wrap: anywhere;
+}
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+.label {
+  color: var(--muted);
+}

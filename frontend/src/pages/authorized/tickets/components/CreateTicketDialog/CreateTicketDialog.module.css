@@ -1,0 +1,32 @@
+.header:global(.MuiDialogTitle-root) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 27px;
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  composes: h2 from global;
+}
+.content:global(.MuiDialogContent-root) {
+  padding: 0 27px 22px;
+}
+.fields {
+  display: grid;
+  gap: 18px;
+  padding-top: 18px;
+}
+.actions:global(.MuiDialogActions-root) {
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 13px 27px;
+}
+.action:global(.MuiButton-root) {
+  margin-left: 0;
+  min-width: 99px;
+}
+.cancel:global(.MuiButton-root) {
+  color: var(--ink);
+  border-color: var(--line);
+}

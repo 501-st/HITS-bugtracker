@@ -1,0 +1,55 @@
+.badge {
+  composes: caption from global;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--status-tint);
+  color: var(--status-label);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge::before {
+  flex: 0 0 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-mark);
+  content: '';
+}
+.compact {
+  color: var(--ink);
+  background: transparent;
+  padding: 0;
+  font-weight: 500;
+}
+.New {
+  --status-tint: #fff2cb;
+  --status-mark: #9a6613;
+  --status-label: #704a10;
+}
+.InProgress {
+  --status-tint: #efe8ff;
+  --status-mark: #6a4cb7;
+  --status-label: #513590;
+}
+.Fixed {
+  --status-tint: #e6f6ef;
+  --status-mark: #197352;
+  --status-label: #126045;
+}
+.OnReview {
+  --status-tint: #dfeffd;
+  --status-mark: #2c6cb2;
+  --status-label: #184e88;
+}
+.NeedsRework {
+  --status-tint: #fce7ed;
+  --status-mark: #ba4564;
+  --status-label: #8c2341;
+}
+.Closed {
+  --status-tint: #f1ebe5;
+  --status-mark: #856b58;
+  --status-label: #624638;
+}

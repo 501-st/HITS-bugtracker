@@ -1,0 +1,39 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  background: var(--background);
+}
+.container {
+  display: grid;
+  justify-items: center;
+  gap: 30px;
+  width: min(100%, 480px);
+}
+.container > :first-child {
+  font-size: 32px;
+}
+.container img {
+  width: 44px;
+  height: 44px;
+}
+.panel {
+  width: 100%;
+  display: grid;
+  gap: 22px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.title {
+  composes: h2 from global;
+}
+.fields {
+  display: grid;
+  gap: 18px;
+}
+.fields input[type='password']::-ms-reveal {
+  display: none;
+}

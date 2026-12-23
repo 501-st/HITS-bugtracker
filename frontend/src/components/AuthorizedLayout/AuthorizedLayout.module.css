@@ -1,0 +1,204 @@
+.layout {
+  min-height: 100dvh;
+}
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topbar,
+.projectNavigation,
+.content {
+  width: var(--frame);
+  min-width: 0;
+  margin-inline: auto;
+}
+.topbar,
+.projectNavigation,
+.globalNav,
+.projectTabs,
+.account,
+.profile,
+.navLink {
+  display: flex;
+  align-items: center;
+}
+.topbar {
+  min-height: 70px;
+  gap: 20px;
+  padding-block: 10px;
+  flex-wrap: wrap;
+}
+.logo {
+  flex: none;
+}
+.globalNav,
+.projectTabs {
+  gap: 12px;
+}
+.globalNav {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 12px;
+}
+.projectBar {
+  border-top: 1px solid var(--line);
+}
+.projectNavigation {
+  min-height: 60px;
+  gap: 20px;
+}
+.projectSwitch {
+  flex: 0 1 208px;
+  min-width: 134px;
+}
+.projectSwitch :global(.MuiInputBase-root) {
+  min-height: 38px;
+  background: var(--field);
+  color: #44484f;
+}
+.projectSwitch :global(.MuiSelect-select) {
+  padding-block: 8px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.projectTabs {
+  min-width: 0;
+  min-height: 60px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  gap: 10px;
+}
+.navLink {
+  position: relative;
+  flex: none;
+  min-height: 40px;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: #425377;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.navLink svg,
+.profile svg {
+  flex: none;
+  color: #44484f;
+}
+.navLink:hover,
+.active {
+  background: var(--accent-soft);
+  color: #2d49c6;
+}
+.active svg {
+  color: var(--accent);
+}
+.projectTabs .active::after {
+  position: absolute;
+  inset: auto 18px -9px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  content: '';
+}
+.account {
+  min-width: 0;
+  gap: 16px;
+  margin-inline-start: auto;
+}
+.profile {
+  min-width: 0;
+  gap: 12px;
+  font-size: 14px;
+}
+.name {
+  min-width: 0;
+  max-width: 26ch;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.accountRole {
+  flex: none;
+  padding-inline-start: 4px;
+  color: var(--muted);
+}
+.name:hover,
+.name:focus-visible {
+  text-decoration: underline;
+}
+.avatar {
+  display: grid;
+  flex: 0 0 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--link);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.signOut:global(.MuiButton-root) {
+  flex: none;
+}
+.withRole .signOut:global(.MuiButton-root) {
+  color: var(--ink);
+}
+.withRole .signOut::before {
+  position: absolute;
+  inset: 8px auto 8px -8px;
+  border-inline-start: 1px solid var(--line);
+  content: '';
+}
+.content {
+  display: grid;
+  gap: 18px;
+  padding-block: 22px 32px;
+}
+.session {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+}
+
+@media (max-width: 1050px) {
+  .projectNavigation {
+    gap: 12px;
+  }
+  .projectSwitch {
+    flex-basis: 174px;
+  }
+  .projectTabs {
+    gap: 6px;
+  }
+  .projectTabs .navLink {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+  .projectTabs .navLink svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    gap: 8px 16px;
+  }
+  .globalNav {
+    padding-inline-start: 0;
+    border: 0;
+    order: 1;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .projectNavigation {
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-block-start: 8px;
+  }
+  .projectTabs {
+    width: 100%;
+  }
+  .profile {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+}
