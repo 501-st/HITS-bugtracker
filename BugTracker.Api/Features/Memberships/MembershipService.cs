@@ -1,6 +1,7 @@
 using System.Linq.Expressions;
 using BugTracker.Api.Features.Memberships.Dto;
 using BugTracker.Domain.Memberships;
+using BugTracker.Domain.Tickets;
 using BugTracker.Persistence.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,6 +44,20 @@ public class MembershipService
             member.ProjectId == projectId &&
             member.UserId == userId &&
             (member.Role == ProjectRole.Developer || member.Role == ProjectRole.TeamLead));
+    }
+
+    public async Task<bool> HasStatusChangePermissionsAsync(
+        Guid projectId, string userId, string? assigneeId, TicketStatus nextStatus)
+    {
+        var requiresDeveloperPermissions = nextStatus == TicketStatus.InProgress || nextStatus == TicketStatus.Fixed;
+
+        if (requiresDeveloperPermissions)
+        {
+            var hasDeveloperPermissions = await HasDeveloperPermissionsAsync(projectId, userId);
+            return hasDeveloperPermissions && assigneeId == userId;
+        }
+
+        return await HasTesterPermissionsAsync(projectId, userId);
     }
 
     public async Task<(List<MembershipResponseDto>?, MembershipError?)> GetAllMembershipsAsync(

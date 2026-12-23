@@ -73,6 +73,20 @@ public class CommentService
         return (ToResponseDto(comment), null);
     }
 
+    public async Task PreserveCommentAuthorNamesAsync(string userId, string authorFullName)
+    {
+        var comments = await _dbContext.Comments
+            .Where(comment => comment.AuthorId == userId)
+            .ToListAsync();
+
+        foreach (var comment in comments)
+        {
+            comment.AuthorFullName = authorFullName;
+        }
+
+        await _dbContext.SaveChangesAsync();
+    }
+
     public async Task<(CommentResponseDto? Comment, CommentError? Error)> ChangeCommentAsync(
         Guid projectId, Guid ticketId, Guid commentId, string userId, ChangeCommentDto dto)
     {

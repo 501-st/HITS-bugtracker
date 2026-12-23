@@ -389,7 +389,7 @@ public class TicketService
             return (null, TicketError.InvalidStatusTransition);
         }
 
-        var isStatusChangeForbidden = !await HasStatusChangePermissionsAsync(
+        var isStatusChangeForbidden = !await _membershipService.HasStatusChangePermissionsAsync(
             projectId, userId, ticket.AssigneeId, dto.Status);
 
         if (isStatusChangeForbidden)
@@ -419,20 +419,6 @@ public class TicketService
         await _dbContext.SaveChangesAsync();
 
         return (TicketMapping.ToResponseDto(ticket), null);
-    }
-
-    private async Task<bool> HasStatusChangePermissionsAsync(
-        Guid projectId, string userId, string? assigneeId, TicketStatus nextStatus)
-    {
-        var requiresDeveloperPermissions = nextStatus == TicketStatus.InProgress || nextStatus == TicketStatus.Fixed;
-
-        if (requiresDeveloperPermissions)
-        {
-            var hasDeveloperPermissions = await _membershipService.HasDeveloperPermissionsAsync(projectId, userId);
-            return hasDeveloperPermissions && assigneeId == userId;
-        }
-
-        return await _membershipService.HasTesterPermissionsAsync(projectId, userId);
     }
 
     private static bool CanChangeStatus(int currentStatus, int nextStatus)

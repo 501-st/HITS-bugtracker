@@ -1,5 +1,6 @@
 using BugTracker.Api.Features.Users.Dto;
 using BugTracker.Api.Features.Auth.Dto;
+using BugTracker.Api.Features.Comments;
 using BugTracker.Domain.Users;
 using BugTracker.Persistence.Data;
 using Microsoft.AspNetCore.Identity;
@@ -13,11 +14,16 @@ public class UserService
 {
     private readonly UserManager<User> _userManager;
     private readonly BugTrackerDbContext _dbContext;
+    private readonly CommentService _commentService;
 
-    public UserService(UserManager<User> userManager, BugTrackerDbContext dbContext)
+    public UserService(
+        UserManager<User> userManager,
+        BugTrackerDbContext dbContext,
+        CommentService commentService)
     {
         _userManager = userManager;
         _dbContext = dbContext;
+        _commentService = commentService;
     }
 
     public Task<List<UserResponseDto>> GetAllUsersAsync()
@@ -97,7 +103,7 @@ public class UserService
 
         await using var transaction = await _dbContext.Database.BeginTransactionAsync();
 
-        await PreserveCommentAuthorNamesAsync(userId, user.FullName);
+        await _commentService.PreserveCommentAuthorNamesAsync(userId, user.FullName);
 
         var result = await _userManager.DeleteAsync(user);
 
@@ -109,20 +115,6 @@ public class UserService
 
         await transaction.CommitAsync();
         return result;
-    }
-
-    private async Task PreserveCommentAuthorNamesAsync(string userId, string authorFullName)
-    {
-        var comments = await _dbContext.Comments
-            .Where(comment => comment.AuthorId == userId)
-            .ToListAsync();
-
-        foreach (var comment in comments)
-        {
-            comment.AuthorFullName = authorFullName;
-        }
-
-        await _dbContext.SaveChangesAsync();
     }
 
     public async Task<CurrentUserResponseDto?> GetCurrentUserAsync(
