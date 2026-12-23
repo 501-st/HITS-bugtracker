@@ -423,41 +423,30 @@ public class TicketService
 
     private static bool CanChangeStatus(TicketStatus currentStatus, TicketStatus nextStatus)
     {
-        var isDeveloperStatus = nextStatus == TicketStatus.InProgress || nextStatus == TicketStatus.Fixed;
-        var isTesterStatus = nextStatus == TicketStatus.OnReview || nextStatus == TicketStatus.NeedsRework ||
-            nextStatus == TicketStatus.Closed;
+        if (IsDeveloperStatus(nextStatus))
+        {
+            return CanDeveloperChangeStatus(currentStatus);
+        }
 
-        if (isDeveloperStatus)
+        if (IsTesterStatus(nextStatus))
         {
-            switch (currentStatus)
-            {
-                case TicketStatus.New:
-                case TicketStatus.InProgress:
-                case TicketStatus.Fixed:
-                case TicketStatus.NeedsRework:
-                    return true;
-                default:
-                    return false;
-            }
+            return CanTesterChangeStatus(currentStatus);
         }
-        else if (isTesterStatus)
-        {
-            switch (currentStatus)
-            {
-                case TicketStatus.Fixed:
-                case TicketStatus.OnReview:
-                case TicketStatus.NeedsRework:
-                case TicketStatus.Closed:
-                    return true;
-                default:
-                    return false;
-            }
-        }
-        else
-        {
-            return false;
-        }
+
+        return false;
     }
+
+    private static bool IsDeveloperStatus(TicketStatus status) =>
+        status is TicketStatus.InProgress or TicketStatus.Fixed;
+
+    private static bool IsTesterStatus(TicketStatus status) =>
+        status is TicketStatus.OnReview or TicketStatus.NeedsRework or TicketStatus.Closed;
+
+    private static bool CanDeveloperChangeStatus(TicketStatus currentStatus) =>
+        currentStatus is TicketStatus.New or TicketStatus.InProgress or TicketStatus.Fixed or TicketStatus.NeedsRework;
+
+    private static bool CanTesterChangeStatus(TicketStatus currentStatus) =>
+        currentStatus is TicketStatus.Fixed or TicketStatus.OnReview or TicketStatus.NeedsRework or TicketStatus.Closed;
 
     private sealed class StatusUpdate(TicketStatus status)
     {

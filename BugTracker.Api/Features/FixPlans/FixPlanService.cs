@@ -163,47 +163,25 @@ public class FixPlanService
         Guid projectId, string userId, bool isAdmin, bool requireTeamLeadPermissions)
     {
         var projectExists = await _dbContext.Projects.AnyAsync(project => project.Id == projectId);
-        FixPlanError? error;
 
-        if (projectExists)
+        if (!projectExists)
         {
-            if (requireTeamLeadPermissions)
-            {
-                var hasTeamLeadPermissions = await _membershipService.HasTeamLeadPermissionsAsync(projectId, userId);
-
-                if (hasTeamLeadPermissions)
-                {
-                    error = null;
-                }
-                else
-                {
-                    error = FixPlanError.Forbidden;
-                }
-            }
-            else if (isAdmin)
-            {
-                error = null;
-            }
-            else
-            {
-                var isProjectMember = await _membershipService.IsMemberAsync(projectId, userId);
-
-                if (isProjectMember)
-                {
-                    error = null;
-                }
-                else
-                {
-                    error = FixPlanError.Forbidden;
-                }
-            }
-        }
-        else
-        {
-            error = FixPlanError.ProjectNotFound;
+            return FixPlanError.ProjectNotFound;
         }
 
-        return error;
+        if (requireTeamLeadPermissions)
+        {
+            var hasTeamLeadPermissions = await _membershipService.HasTeamLeadPermissionsAsync(projectId, userId);
+            return hasTeamLeadPermissions ? null : FixPlanError.Forbidden;
+        }
+
+        if (isAdmin)
+        {
+            return null;
+        }
+
+        var isProjectMember = await _membershipService.IsMemberAsync(projectId, userId);
+        return isProjectMember ? null : FixPlanError.Forbidden;
     }
 
     internal ActionResult ToErrorResult(ControllerBase controller, FixPlanError? error)
