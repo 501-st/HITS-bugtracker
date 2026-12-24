@@ -164,7 +164,7 @@ public class FixPlanService
         };
     }
 
-    private async Task<FixPlanError?> CheckProjectAccessAsync(
+    public async Task<FixPlanError?> CheckProjectAccessAsync(
         Guid projectId, string userId, bool isAdmin, bool requireTeamLeadPermissions)
     {
         var projectExists = await _dbContext.Projects.AnyAsync(project => project.Id == projectId);

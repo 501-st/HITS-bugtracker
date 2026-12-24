@@ -421,7 +421,7 @@ public class TicketService
         return (TicketMapping.ToResponseDto(ticket), null);
     }
 
-    private static bool CanChangeStatus(TicketStatus currentStatus, TicketStatus nextStatus)
+    public static bool CanChangeStatus(TicketStatus currentStatus, TicketStatus nextStatus)
     {
         if (IsDeveloperStatus(nextStatus))
         {
